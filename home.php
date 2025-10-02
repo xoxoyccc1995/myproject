@@ -292,6 +292,7 @@ for($i=0;$i<30;$i++){
 <a href="category.php?category=dress">👗 เดรส</a>
 <a href="category.php?category=tshirt">👕 เสื้อยืด</a>
 </div>
+<a href="manage_product.php">จัดการสินค้า</a>
 </div>
 <a href="about.php">เกี่ยวกับ</a>
 </nav>
@@ -306,7 +307,6 @@ for($i=0;$i<30;$i++){
           <img src="images/<?= $row['image'] ?>" alt="<?= htmlspecialchars($row['name']) ?>">
         </a>
         <h3><?= htmlspecialchars($row['name']) ?></h3>
-        <p>ราคา: <?= number_format($row['price'],2) ?> บาท</p>
         <div style="margin-top:10px; font-size:14px; color:#8e24aa;">
             ✨ แนะนำสินค้าใหม่!
         </div>
@@ -325,7 +325,6 @@ for($i=0;$i<30;$i++){
           <img src="images/<?= $row['image'] ?>" alt="<?= htmlspecialchars($row['name']) ?>">
         </a>
         <h3><?= htmlspecialchars($row['name']) ?></h3>
-        <p>ราคา: <?= number_format($row['price'],2) ?> บาท</p>
         <div style="margin-top:10px; font-size:14px; color:#8e24aa;">
             ✨ สินค้าขายดีประจำเดือน!
         </div>

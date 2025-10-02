@@ -158,7 +158,7 @@ for($i=0;$i<25;$i++){
 <th>วันที่</th>
 <th>ยอดรวม</th>
 <th>สถานะ</th>
-<th>รายละเอียด</th>
+<th>การจัดการ</th>
 </tr>
 <?php foreach($orders as $order): ?>
 <tr>
@@ -166,10 +166,16 @@ for($i=0;$i<25;$i++){
 <td><?= date('d/m/Y H:i', strtotime($order['created_at'])) ?></td>
 <td><?= number_format($order['total_amount'],2) ?> ฿</td>
 <td><?= htmlspecialchars($order['status']) ?></td>
-<td><a href="order_detail.php?order_id=<?= $order['order_id'] ?>" class="button">🔍 ดู</a></td>
+<td>
+    <a href="order_detail.php?order_id=<?= $order['order_id'] ?>" class="button">🔍 ดู</a>
+    <a href="delete_order.php?order_id=<?= $order['order_id'] ?>" 
+       class="button btn-delete" 
+       onclick="return confirm('คุณแน่ใจหรือไม่ว่าต้องการลบคำสั่งซื้อนี้?');">🗑️ ลบ</a>
+</td>
 </tr>
 <?php endforeach; ?>
 </table>
+
 <?php endif; ?>
 
 <div style="text-align:center; margin-top:30px;">

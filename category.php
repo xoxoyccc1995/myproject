@@ -180,7 +180,6 @@ for($i=0;$i<30;$i++){
     <div class="card" onclick="location.href='product_detail.php?id=<?= $row['product_id'] ?>'">
         <img src="images/<?= $row['image'] ?>" alt="<?= htmlspecialchars($row['name']) ?>">
         <h3><?= htmlspecialchars($row['name']) ?></h3>
-        <p>ราคา <?= number_format($row['price'],2) ?> บาท</p>
     </div>
 <?php endwhile; ?>
 </div>

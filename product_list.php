@@ -114,19 +114,6 @@ button, a.button {
     box-shadow: 0 8px 15px rgba(244,143,177,0.5);
 }
 
-/* ปุ่มฟ้า */
-.btn-blue {
-    background: linear-gradient(135deg,#b3e5fc,#81d4fa);
-    color:#004d80;
-    box-shadow: 0 4px 10px rgba(129,212,250,0.4);
-}
-.btn-blue:hover {
-    background: linear-gradient(225deg,#29b6f6,#4fc3f7);
-    color:#fff;
-    transform: scale(1.08);
-    box-shadow: 0 8px 15px rgba(129,212,250,0.5);
-}
-
 /* ปุ่มส้ม (ย้อนกลับ) */
 .btn-orange {
     background: linear-gradient(135deg,#ffe0b2,#ffcc80);
@@ -143,6 +130,50 @@ button, a.button {
     bottom: 20px;
     left: 20px;
     z-index: 100;
+}
+
+.bottom-actions {
+    text-align: center;
+    margin-top: 40px;
+    margin-bottom: 30px;
+}
+
+/* ปุ่มแก้ไข */
+.btn-blue {
+    background: linear-gradient(135deg,#bbdefb,#64b5f6);
+    color:#0d47a1;
+    padding:12px 25px;
+    border-radius:30px;
+    text-decoration:none;
+    font-weight:600;
+    margin:0 8px;
+    display:inline-block;
+    transition: all 0.3s;
+    box-shadow: 0 4px 12px rgba(100,181,246,0.4);
+}
+.btn-blue:hover {
+    background: linear-gradient(225deg,#2196f3,#64b5f6);
+    color:#fff;
+    transform: scale(1.07);
+}
+
+/* ปุ่มเพิ่มสินค้า */
+.btn-green {
+    background: linear-gradient(135deg,#c8e6c9,#81c784);
+    color:#1b5e20;
+    padding:12px 25px;
+    border-radius:30px;
+    text-decoration:none;
+    font-weight:600;
+    margin:0 8px;
+    display:inline-block;
+    transition: all 0.3s;
+    box-shadow: 0 4px 12px rgba(129,199,132,0.4);
+}
+.btn-green:hover {
+    background: linear-gradient(225deg,#43a047,#81c784);
+    color:#fff;
+    transform: scale(1.07);
 }
 
 /* สไตล์ select */
@@ -264,7 +295,6 @@ for($i=0;$i<15;$i++){
             <a href="product_detail.php?id=<?= $row['product_id'] ?>" style="text-decoration:none; color:inherit;">
                 <img src="images/<?= htmlspecialchars($row['image']) ?>" alt="<?= htmlspecialchars($row['name']) ?>">
                 <div class="product-name"><?= htmlspecialchars($row['name']) ?></div>
-                <div class="product-price"><?= number_format($row['price'],2) ?> บาท</div>
             </a>
         </div>
     <?php endwhile; ?>
@@ -304,6 +334,11 @@ document.querySelectorAll('.product-card img').forEach(img => {
     });
 });
 </script>
+
+<!-- ปุ่มแก้ไข ด้านล่าง -->
+<div class="bottom-actions">
+    <a href="manage_product.php" class="btn-blue">✏️ แก้ไขสินค้า</a>
+</div>
 
 
 </body>
