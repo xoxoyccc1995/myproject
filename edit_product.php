@@ -52,23 +52,23 @@ if ($_SERVER["REQUEST_METHOD"] == "POST") {
     }
 
     if ($edit_mode) {
-        // ใช้ prepared statement ปลอดภัยกว่า
-        $stmt = $conn->prepare("UPDATE products 
-            SET name=?, description=?, size=?, color=?, price=?, category=?, image=? 
-            WHERE product_id=?");
-        $stmt->bind_param("sssssdsi", $name, $description, $size, $color, $price, $category, $image, $id);
+    $stmt = $conn->prepare("UPDATE products 
+        SET name=?, description=?, size=?, color=?, price=?, category=?, image=? 
+        WHERE product_id=?");
+    $stmt->bind_param("sssssdsi", $name, $description, $size, $color, $price, $category, $image, $id);
 
-        if ($stmt->execute()) {
-            $msg = "✅ แก้ไขสินค้าสำเร็จ!";
-        } else {
-            $msg = "❌ เกิดข้อผิดพลาด: " . $stmt->error;
-        }
-        $stmt->close();
+    if ($stmt->execute()) {
+        $msg = "✅ แก้ไขสินค้าสำเร็จ!";
+    } else {
+        $msg = "❌ เกิดข้อผิดพลาด: " . $stmt->error;
     }
+    $stmt->close();
+}
 
-    // เสร็จแล้วกลับไปหน้าจัดการสินค้า
-    header("Location: manage_product.php?msg=" . urlencode($msg));
-    exit;
+// ➡️ redirect ไปยังหน้า category แทน
+header("Location: category.php?category=" . urlencode($category) . "&msg=" . urlencode($msg));
+exit;
+
 }
 ?>
 

@@ -288,7 +288,6 @@ for($i=0; $i<30; $i++){
           <img src="images/<?= htmlspecialchars($row['image']) ?>" alt="<?= htmlspecialchars($row['name']) ?>">
         </a>
         <h3><?= htmlspecialchars($row['name']) ?></h3>
-        <p>ราคา: <?= number_format($row['price'],2) ?> บาท</p>
       <a class="btn" href="product_detail.php?id=<?= $row['product_id'] ?>">🛒 ซื้อเลย</a>
       </div>
     <?php endfor; ?>
@@ -305,7 +304,6 @@ for($i=0; $i<30; $i++){
           <img src="images/<?= htmlspecialchars($row['image']) ?>" alt="<?= htmlspecialchars($row['name']) ?>">
         </a>
         <h3><?= htmlspecialchars($row['name']) ?></h3>
-        <p>ราคา: <?= number_format($row['price'],2) ?> บาท</p>
         <a class="btn" href="product_detail.php?id=<?= $row['product_id'] ?>">🛒 ซื้อเลย</a>
       </div>
     <?php endfor; ?>
